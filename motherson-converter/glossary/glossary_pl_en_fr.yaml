@@ -1,0 +1,211 @@
+# Glossaire fige Motherson / Kabel-Technik-Polska - source unique de verite.
+#
+# REGLE : ce fichier est la reference terminologique de TOUS les fichiers traduits.
+# Toute modification change `version`, ce qui invalide le cache de traduction
+# (le hash de cache inclut la version du glossaire) et force la retraduction.
+# Ne JAMAIS ajouter un terme automatiquement : `motherson build-glossary` produit
+# des propositions dans logs/, un humain les recopie ici apres validation.
+#
+# Format d'une entree :
+#   - fr:   traduction francaise IMPOSEE (chaine unique)
+#     en:   [variantes anglaises sources]
+#     pl:   [variantes polonaises sources]
+#     note: commentaire libre (pieges, faux amis) - transmis au modele
+
+version: "1.0.0"
+target_language: fr
+
+# Sigles, noms de transactions, menus et systemes : JAMAIS traduits, jamais reformates.
+keep_as_is:
+  - proALPHA
+  - pA
+  - EDI
+  - ZLO
+  - DKMS
+  - FAI
+  - ESD
+  - MPN
+  - MRP
+  - IATF
+  - SAP
+  - KB
+  - KD
+  - SQ
+  - RACI
+  - FIFO
+  - QR
+  - PPAP
+  - 8D
+
+# Motifs (regex) dont le contenu est une donnee, pas du texte : references, codes,
+# numeros de document. Les segments qui correspondent entierement a l'un de ces
+# motifs ne sont jamais envoyes au modele.
+protected_patterns:
+  - '^[A-Z]{2,}(_[A-Z0-9]+)+$'          # RS_GM_IM_..., DP_..., SQ_...
+  - '^[0-9]+([.,][0-9]+)*$'             # nombres purs
+  - '^[A-Z0-9]{2,}(-[A-Z0-9]+)+$'       # references articles / MPN
+  - '^Rev\.?\s*[0-9]+$'                 # Rev. 3
+  - '^(Function|Funkcja)\s*(->|→|:).*$' # chemins de menu proALPHA
+
+terms:
+  - fr: magasin
+    en: [warehouse]
+    pl: [magazyn]
+    note: 'jamais "entrepot"'
+
+  - fr: carte des manques
+    en: [shortage card, shortage cards, KB card]
+    pl: [karta brakow, karta braków]
+    note: 'abrege KB dans les documents source ; garder "KB" tel quel entre parentheses'
+
+  - fr: matiere confiee
+    en: [entrusted material]
+    pl: [material powierzony, materiał powierzony]
+
+  - fr: inventaire tournant
+    en: [continuous inventory, continuous stocktaking]
+    pl: [inwentaryzacja ciagla, inwentaryzacja ciągła]
+    note: 'jamais "inventaire continu"'
+
+  - fr: bon de livraison
+    en: [delivery note]
+    pl: [dokument dostawy, WZ]
+
+  - fr: lettre de voiture
+    en: [waybill]
+    pl: [list przewozowy]
+
+  - fr: bon de livraison inter-magasins
+    en: [inter-warehouse delivery note]
+    pl: [dokument przesuniecia miedzymagazynowego, MM]
+
+  - fr: lot
+    en: [batch]
+    pl: [partia]
+
+  - fr: bobine
+    en: [spool, reel]
+    pl: [szpula]
+
+  - fr: proposition de picking
+    en: [picking proposal]
+    pl: [propozycja kompletacji]
+
+  - fr: proposition de transfert
+    en: [transfer proposal]
+    pl: [propozycja przesuniecia, propozycja przesunięcia]
+
+  - fr: sortie (des matieres)
+    en: [release, release of materials, material release]
+    pl: [wydanie materialu, wydanie materiału]
+    note: 'contexte magasin uniquement ; "release" au sens version/lancement se traduit autrement'
+
+  - fr: reception
+    en: [receipt, goods receipt]
+    pl: [przyjecie, przyjęcie]
+
+  - fr: ordre d'enlevement
+    en: [pick-up order, pickup order]
+    pl: [zlecenie odbioru]
+
+  - fr: ordre d'expedition
+    en: [shipment order, shipping order]
+    pl: [zlecenie wysylki, zlecenie wysyłki]
+
+  - fr: ordre hors systeme
+    en: [out-of-system order]
+    pl: [zlecenie pozasystemowe]
+
+  - fr: rebut
+    en: [scrapping, scrap]
+    pl: [zlom, złom, zlomowanie, złomowanie]
+    note: 'la transaction proALPHA associee est ZLO - garder ZLO tel quel'
+
+  - fr: comite de rebut
+    en: [scrapping committee]
+    pl: [komisja zlomowania, komisja złomowania]
+
+  - fr: nomenclature
+    en: [bill of materials, BOM]
+    pl: [lista materialowa, lista materiałowa]
+
+  - fr: cle comptable
+    en: [accounting key]
+    pl: [klucz ksiegowy, klucz księgowy]
+
+  - fr: index matiere
+    en: [material index]
+    pl: [indeks materialowy, indeks materiałowy]
+
+  - fr: porteur de couts
+    en: [cost carrier, cost driver]
+    pl: [nosnik kosztow, nośnik kosztów]
+
+  - fr: controle d'approvisionnement
+    en: [supply control]
+    pl: [kontrola dostaw]
+    note: 'abrege KD dans les documents source'
+
+  - fr: controleur de reception
+    en: [delivery controller]
+    pl: [kontroler dostaw]
+
+  - fr: pastille jaune
+    en: [yellow freckle, yellow dot]
+    pl: [zolta kropka, żółta kropka]
+
+  - fr: commande contractuelle (commande a appels)
+    en: [call purchase order, call-off order]
+    pl: [zamowienie ramowe, zamówienie ramowe]
+
+  - fr: magasinier
+    en: [warehouseman, warehouse operator]
+    pl: [magazynier]
+
+  - fr: fiche d'instruction
+    en: [work instruction, instruction]
+    pl: [instrukcja]
+
+  - fr: procedure
+    en: [procedure]
+    pl: [procedura]
+
+  - fr: responsabilites
+    en: [responsibilities]
+    pl: [odpowiedzialnosci, odpowiedzialności]
+
+  - fr: champ d'application
+    en: [scope]
+    pl: [zakres]
+
+  - fr: objectif
+    en: [purpose, introduction]
+    pl: [cel]
+
+  - fr: terminologie
+    en: [terminology, definitions]
+    pl: [terminologia, definicje]
+
+  - fr: documents associes
+    en: [related documents, associated documents]
+    pl: [dokumenty zwiazane, dokumenty związane]
+
+  - fr: fournisseur
+    en: [supplier, vendor]
+    pl: [dostawca]
+
+  - fr: client
+    en: [customer, client]
+    pl: [klient]
+
+  - fr: non-conformite
+    en: [non-conformity, nonconformance]
+    pl: [niezgodnosc, niezgodność]
+
+  - fr: action corrective
+    en: [corrective action]
+    pl: [dzialanie korygujace, działanie korygujące]
+
+  - fr: bon de sortie
+    en: [issue note, release note]
+    pl: [dokument wydania, RW]
